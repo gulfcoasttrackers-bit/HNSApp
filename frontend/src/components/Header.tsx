@@ -15,7 +15,16 @@ export default function Header({ wsStatus }: Props) {
           <p className="text-xs text-slate-500 leading-none mt-0.5">Home Network Security</p>
         </div>
       </div>
-      <div className="flex items-center gap-2 text-xs font-mono">
+      <div className="flex items-center gap-3">
+        <a
+          href="http://127.0.0.1:8787/Launcher/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[11px] font-semibold tracking-wide uppercase text-cyan-300 border border-cyan-600/50 rounded px-2 py-1 hover:bg-cyan-500/10 transition-colors"
+        >
+          App Launcher
+        </a>
+        <div className="flex items-center gap-2 text-xs font-mono">
         <Wifi
           size={14}
           className={clsx(
@@ -29,6 +38,7 @@ export default function Header({ wsStatus }: Props) {
         >
           {wsStatus === 'open' ? 'Connected' : wsStatus === 'connecting' ? 'Connecting…' : 'Offline'}
         </span>
+        </div>
       </div>
     </header>
   )

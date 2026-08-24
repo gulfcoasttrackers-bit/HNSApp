@@ -1,6 +1,6 @@
 # HNS — Home Network Security & Administration App
 
-> **Security Governance** — This application is under the supervision of the **CyberSecurity Specialist (Project Orbit)**.
+> **Security Governance** — This application is under the supervision of **Aegis Fortress (CY), Cybersecurity Specialist (Orbit Agent Command)**.
 > All changes touching authentication, authorization, network exposure, telemetry, audit logic, privilege elevation, secrets, or API data exposure must be reviewed by that agent/role before merging.
 > See [`.github/agents/cybersecurity-specialist.agent.md`](.github/agents/cybersecurity-specialist.agent.md) and [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
 
@@ -84,6 +84,31 @@ npm run dev
 ```
 
 Open **http://localhost:5173** in your browser.
+
+### One-command start (recommended)
+
+From the repository root:
+
+```bash
+./run-hns.sh
+```
+
+### One-command start (elevated backend for full port audit)
+
+```bash
+./stop-hns.sh
+HNS_BACKEND_SUDO=1 ./run-hns.sh
+```
+
+This runs the backend with `sudo`, which enables complete listening-port enumeration in the Security Audit panel.
+
+This starts backend and frontend together, reuses existing running services when available, and keeps logs in the same terminal.
+
+To stop both services:
+
+```bash
+./stop-hns.sh
+```
 
 ---
 
@@ -170,3 +195,51 @@ HNS App/
 - **`/traffic/sources`** — falls back to per-process enumeration when not running as root. Run the backend with `sudo` when you need full system-wide socket visibility.
 - **Security audit** — non-elevated mode may report a warning for open-port visibility. Elevated mode on port `8002` clears this when permissions allow full enumeration.
 - **Node v25** — broken on this macOS due to a `libc++` ABI mismatch. Always use Node v20 via nvm.
+
+---
+
+## Next Enhancement Goals (Target: 2026-11-19)
+
+The next enhancement lane for HNS App is centered on accessibility and completeness of the home system view.
+
+### 1. Easy accessibility
+- Launch via the App Launcher with a single click or command so the app is ready to use immediately.
+- Keep the local startup path predictable and low-friction for daily use.
+
+### 2. Full functionality and connectivity
+- Ensure the app can connect to all known components and hubs from within the app.
+- Confirm all local integration points are exposed through the app surface without required manual workarounds.
+
+### 3. Full current configuration and status visibility
+- Provide a clear view of the current configuration, health, and status of all known components, devices, and hubs.
+- Surface meaningful status details so current state can be understood at a glance without opening multiple tools.
+
+### Acceptance Criteria
+- One-click launch from the app launcher is available and functional.
+- The app integrates with all known local components and hubs required by the current deployment.
+- A status/configuration view exists for all known devices, components, and hubs.
+- The feature set is reviewed and validated before the target completion date.
+
+---
+
+## Operational Team Sync
+
+- Portfolio-wide operational team source: [Operational Team Register](../Portfolio%20Pilot/docs/Operational-Team-Register.md)
+- Dedicated cybersecurity specialist for this project: Aegis Fortress (CY) via Orbit Agent Command
+- Security-sensitive changes should route through Piper + Aegis Fortress (CY) per Squad routing policy
+
+---
+
+## Aegis Governance
+
+| Field | Value |
+|---|---|
+| Current Gate | 4 — Release Approval ✓ (Fully Governed) |
+| Last Gate Review | 2026-05-04 |
+| Owner | PM |
+| Active Waiver | None |
+
+- [Decision Log](docs/aegis/Decision-Log.md)
+- [Gate 2 Compliance Packet](docs/aegis/Gate-2-Compliance-Packet.md)
+- [Gate 3 Security Signoff](docs/aegis/Gate-3-Security-Signoff.md)
+- [Gate 4 Release Approval](docs/aegis/Gate-4-Release-Approval.md)

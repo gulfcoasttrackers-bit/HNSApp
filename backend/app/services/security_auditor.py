@@ -100,7 +100,7 @@ def _check_open_ports() -> AuditFinding:
             status="warn",
             title="Port Check Requires Elevated Permissions",
             description="Could not enumerate all listening ports — run with sudo for full results.",
-            recommendation="Re-run the application with elevated privileges for complete port auditing.",
+            recommendation="Re-run backend in elevated mode: ./stop-hns.sh && HNS_BACKEND_SUDO=1 ./run-hns.sh",
             last_checked=time.time(),
         )
 
